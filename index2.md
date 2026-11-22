@@ -15,10 +15,6 @@ Read more about why these fails happen and how to fix them in these [instruction
 
 [WP4932](reports/WP4932#chebi-identifier-has-been-retracted) [WP5269](reports/WP5269#chebi-identifier-has-been-retracted) [WP5346](reports/WP5346#chebi-identifier-has-been-retracted) 
 
-## Data nodes with an identifier but an empty data source
-
-[WP5637](reports/WP5637#data-nodes-with-an-identifier-but-an-empty-data-source) 
-
 ## Data nodes without an identifier
 
 
