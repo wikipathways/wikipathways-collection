@@ -116,7 +116,7 @@ Read more about why these fails happen and how to fix them in these [instruction
 
 Read more about why these fails happen and how to fix them in these [instructions](https://www.wikipathways.org/WikiPathwaysCurator/PathwayTests/allShortDescriptions).
 
-[WP5472](reports/WP5472#pathway-description-is-too-short) [WP5475](reports/WP5475#pathway-description-is-too-short) [WP5588](reports/WP5588#pathway-description-is-too-short) 
+[WP5472](reports/WP5472#pathway-description-is-too-short) 
 
 ## Possible MIM translocation
 
