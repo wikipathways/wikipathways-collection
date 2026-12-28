@@ -68,6 +68,13 @@ Read more about why these fails happen and how to fix them in these [instruction
 
 [WP4190](reports/WP4190#inchikey-without-a-match-in-wikidata) [WP4238](reports/WP4238#inchikey-without-a-match-in-wikidata) [WP5179](reports/WP5179#inchikey-without-a-match-in-wikidata) [WP5432](reports/WP5432#inchikey-without-a-match-in-wikidata) [WP5506](reports/WP5506#inchikey-without-a-match-in-wikidata) 
 
+## Incorrect WikiPathways identifiers
+
+
+Read more about why these fails happen and how to fix them in these [instructions](https://www.wikipathways.org/WikiPathwaysCurator/DataNodesTests/wrongWikiPathwaysID).
+
+[WP2513](reports/WP2513#incorrect-wikipathways-identifiers) [WP4657](reports/WP4657#incorrect-wikipathways-identifiers) [WP5234](reports/WP5234#incorrect-wikipathways-identifiers) [WP5345](reports/WP5345#incorrect-wikipathways-identifiers) 
+
 ## Interactions with Labels
 
 
