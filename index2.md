@@ -73,7 +73,7 @@ Read more about why these fails happen and how to fix them in these [instruction
 
 Read more about why these fails happen and how to fix them in these [instructions](https://www.wikipathways.org/WikiPathwaysCurator/DataNodesTests/wrongWikiPathwaysID).
 
-[WP2513](reports/WP2513#incorrect-wikipathways-identifiers) [WP4657](reports/WP4657#incorrect-wikipathways-identifiers) [WP5234](reports/WP5234#incorrect-wikipathways-identifiers) [WP5345](reports/WP5345#incorrect-wikipathways-identifiers) 
+[WP2513](reports/WP2513#incorrect-wikipathways-identifiers) [WP5234](reports/WP5234#incorrect-wikipathways-identifiers) [WP5345](reports/WP5345#incorrect-wikipathways-identifiers) 
 
 ## Interactions with Labels
 
