@@ -23,7 +23,18 @@ title: WP9 curation report
 * GeneTests: all 6 tests OK!
 * GeneralTests: all 15 tests OK!
 * HMDBSecMetabolitesTests: all 3 tests OK!
-* InteractionTests: all 9 tests OK!
+* InteractionTests
+    * noMetaboliteToNonMetaboliteConversions: .. all OK!
+    * noNonMetaboliteToMetaboliteConversions: .. all OK!
+    * noGeneProteinConversions: .. all OK!
+    * nonNumericIDs: .. all OK!
+    * interactionsWithLabels: .. all OK!
+    * UnconnectedPoints: .. all OK!
+    * possibleTranslocations: .. all OK!
+    * noProteinProteinConversions: .. all OK!
+    * incorrectKEGGIdentifiers: .. all OK!
+    * regulatedInteractionsNotInWPRDF: .x we found 1 problem(s):
+        * [Regulated interactions not in the WPRDF, likely because of missing identifiers: 4](#6ae623ad)
 * KEGGMetaboliteTests: all 2 tests OK!
 * LIPIDMAPSTests: all 1 tests OK!
 * MetaboliteStructureTests: all 1 tests OK!
@@ -51,9 +62,9 @@ title: WP9 curation report
 ## Summary
 
 * Number of test classes: 22
-* Number of tests: 156
-* Number of assertions: 311
-* Number of fails: 2
+* Number of tests: 157
+* Number of assertions: 313
+* Number of fails: 3
 
 ## Fails
 
@@ -74,6 +85,20 @@ The following DataNodes have no identifier: 8
 
 
 More details at [https://www.wikipathways.org/WikiPathwaysCurator/DataNodesTests/dataNodesWithoutIdentifier](https://www.wikipathways.org/WikiPathwaysCurator/DataNodesTests/dataNodesWithoutIdentifier)
+
+<a name="6ae623ad" />
+
+## Regulated interactions missing in the WPRDF
+
+Regulated interactions not in the WPRDF, likely because of missing identifiers: 4
+
+* [http://www.wikipathways.org/instance/WP9_r20260922080105](http://www.wikipathways.org/instance/WP9_r20260922080105) interaction id58ff5768, with id30e75de7 connected to it, has data nodes without identifier: "L-1-phosphatidyl-glycerol" (cc3ca)
+* [http://www.wikipathways.org/instance/WP9_r20260922080105](http://www.wikipathways.org/instance/WP9_r20260922080105) interaction id5917ab79, with f52d5, id8ceb86a7, id9af93b45 connected to it, has data nodes without identifier: "1-(3-sn-phosphatidyl)-sn-glycerol 3-phosphate" (c6e0b)
+* [http://www.wikipathways.org/instance/WP9_r20260922080105](http://www.wikipathways.org/instance/WP9_r20260922080105) interaction idce4a0919, with a9957, id4ff6da6f, id75253fa6 connected to it, has data nodes without identifier: "1-(3-sn-phosphatidyl)-sn-glycerol 3-phosphate" (c6e0b), "L-1-phosphatidyl-glycerol" (cc3ca)
+* [http://www.wikipathways.org/instance/WP9_r20260922080105](http://www.wikipathways.org/instance/WP9_r20260922080105) interaction idce9c688b, with d8b35, id11fd6e8a, idab7e8a3c connected to it, has data nodes without identifier: "phosphatidic acid" (cb507)
+
+
+More details at [https://www.wikipathways.org/WikiPathwaysCurator/InteractionTests/regulatedInteractionsNotInWPRDF](https://www.wikipathways.org/WikiPathwaysCurator/InteractionTests/regulatedInteractionsNotInWPRDF)
 
 <a name="76796b44" />
 

@@ -34,6 +34,8 @@ title: WP7 curation report
     * possibleTranslocations: .. all OK!
     * noProteinProteinConversions: .. all OK!
     * incorrectKEGGIdentifiers: .. all OK!
+    * regulatedInteractionsNotInWPRDF: .x we found 1 problem(s):
+        * [Regulated interactions not in the WPRDF, likely because of missing identifiers: 7](#6ae623b0)
 * KEGGMetaboliteTests: all 2 tests OK!
 * LIPIDMAPSTests: all 1 tests OK!
 * MetaboliteStructureTests: all 1 tests OK!
@@ -52,9 +54,9 @@ title: WP7 curation report
 ## Summary
 
 * Number of test classes: 22
-* Number of tests: 156
-* Number of assertions: 311
-* Number of fails: 2
+* Number of tests: 157
+* Number of assertions: 313
+* Number of fails: 3
 
 ## Fails
 
@@ -98,4 +100,21 @@ Interactions with unconnected points: 1
 
 
 More details at [https://www.wikipathways.org/WikiPathwaysCurator/InteractionTests/UnconnectedPoints](https://www.wikipathways.org/WikiPathwaysCurator/InteractionTests/UnconnectedPoints)
+
+<a name="6ae623b0" />
+
+## Regulated interactions missing in the WPRDF
+
+Regulated interactions not in the WPRDF, likely because of missing identifiers: 7
+
+* [http://www.wikipathways.org/instance/WP7_r134130](http://www.wikipathways.org/instance/WP7_r134130) interaction id1eb2f23d, with d02a6, f55aa, f5734 connected to it, has data nodes without identifier: "H2S" (b5289), "SO3" (d112b)
+* [http://www.wikipathways.org/instance/WP7_r134130](http://www.wikipathways.org/instance/WP7_r134130) interaction id1f4a6659, with id260ed6d0, id6653d946, idd5e4724d connected to it, has data nodes without identifier: "S-adenosyl-L-methionine" (fddb3)
+* [http://www.wikipathways.org/instance/WP7_r134130](http://www.wikipathways.org/instance/WP7_r134130) interaction id256272d9, with id595009f1, id76e4cc6b, idb03ae3db connected to it, has data nodes without identifier: "H2S" (b5289)
+* [http://www.wikipathways.org/instance/WP7_r134130](http://www.wikipathways.org/instance/WP7_r134130) interaction id29b30440, with ddd54, de02b, f7880 connected to it, has data nodes without identifier: "APS" (a0ddb), "PAPS" (a42c4)
+* [http://www.wikipathways.org/instance/WP7_r134130](http://www.wikipathways.org/instance/WP7_r134130) interaction id605a74e2, with b9590, id507ebd1c, id551b7975 connected to it, has data nodes without identifier: "PAPS" (a42c4), "SO3" (d112b)
+* [http://www.wikipathways.org/instance/WP7_r134130](http://www.wikipathways.org/instance/WP7_r134130) interaction ida508d0b3, with id41ef876a, idcb93b6a, idf0375a75 connected to it, has data nodes without identifier: "APS" (a0ddb), "SO4" (eb264)
+* [http://www.wikipathways.org/instance/WP7_r134130](http://www.wikipathways.org/instance/WP7_r134130) interaction idc29f2dca, with id3bf67bb1, id4844882c, idc695a87a connected to it, has data nodes without identifier: "O-acetyl-L-homoserine" (e8834)
+
+
+More details at [https://www.wikipathways.org/WikiPathwaysCurator/InteractionTests/regulatedInteractionsNotInWPRDF](https://www.wikipathways.org/WikiPathwaysCurator/InteractionTests/regulatedInteractionsNotInWPRDF)
 

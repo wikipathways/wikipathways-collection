@@ -25,6 +25,7 @@ DataNodesTests.all
 #DataNodesTests.unknownTypes
 #DataNodesTests.unknownTypes_Reactome
 #DataNodesTests.unknownTypes_knownDatasource
+#DataNodesTests.wrongWikiPathwaysID
 #EnsemblTests.all
 #EnsemblTests.outdatedIdentifiers
 EnsemblTests.wrongEnsemblIDForCowSpecies
@@ -79,6 +80,7 @@ InteractionTests.all
 #InteractionTests.noProteinProteinConversions
 #InteractionTests.nonNumericIDs
 #InteractionTests.possibleTranslocations
+#InteractionTests.regulatedInteractionsNotInWPRDF
 KEGGMetaboliteTests.all
 #KEGGMetaboliteTests.hasCPDprefix
 #KEGGMetaboliteTests.noCnumber
@@ -132,6 +134,7 @@ OutdatedDataSourcesTests.all
 #OutdatedDataSourcesTests.wrongWikipathwaysSpelling
 PathwayTests.all
 #PathwayTests.allEmptyDescriptions
+#PathwayTests.allMissingDescriptions
 #PathwayTests.allShortDescriptions
 #PathwayTests.deletedPathways
 #PathwayTests.linksToDeletedPathways
