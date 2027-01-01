@@ -2025,6 +2025,7 @@
 * [reports/WP5751.md](reports/WP5751.md) <img alt="pathway status" src="https://img.shields.io/endpoint?url=https://www.wikipathways.org/wikipathways-collection/reports/WP5751.json">
 * [reports/WP5752.md](reports/WP5752.md) <img alt="pathway status" src="https://img.shields.io/endpoint?url=https://www.wikipathways.org/wikipathways-collection/reports/WP5752.json">
 * [reports/WP5753.md](reports/WP5753.md) <img alt="pathway status" src="https://img.shields.io/endpoint?url=https://www.wikipathways.org/wikipathways-collection/reports/WP5753.json">
+* [reports/WP5754.md](reports/WP5754.md) <img alt="pathway status" src="https://img.shields.io/endpoint?url=https://www.wikipathways.org/wikipathways-collection/reports/WP5754.json">
 * [reports/WP578.md](reports/WP578.md) <img alt="pathway status" src="https://img.shields.io/endpoint?url=https://www.wikipathways.org/wikipathways-collection/reports/WP578.json">
 * [reports/WP579.md](reports/WP579.md) <img alt="pathway status" src="https://img.shields.io/endpoint?url=https://www.wikipathways.org/wikipathways-collection/reports/WP579.json">
 * [reports/WP57.md](reports/WP57.md) <img alt="pathway status" src="https://img.shields.io/endpoint?url=https://www.wikipathways.org/wikipathways-collection/reports/WP57.json">
