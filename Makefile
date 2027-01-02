@@ -1,15 +1,9 @@
 COLLECTION="Curation%3AAnalysisCollection"
-#ORIGINFOS := ${shell cd  ../wikipathways-database/ ; git diff --diff-filter=d --name-only HEAD@{${PREVIOUSDATE}} | grep datanodes.tsv$ | grep ^pathways/ | sort | uniq | sed -e 's/\(.*\)/..\/wikipathways-database\/\1/' }
 GPMLS := ${shell find wikipathways-database/pathways/ -name "WP*gpml" | sort | uniq | cut -d'/' -f4 | sed -e 's/\(.*\)/gpml\/\1/' }
 WPRDFS := ${shell find wikipathways-database/pathways/ -name "WP*gpml" | sort | uniq | cut -d'/' -f4 | sed -e 's/\(WP[^.]*\).*/wp\/Human\/\1.ttl/' }
 GPMLRDFS := ${shell find wikipathways-database/pathways/ -name "WP*gpml" | sort | uniq | cut -d'/' -f4 | sed -e 's/\(WP[^.]*\).*/wp\/gpml\/Human\/\1.ttl/' }
 PMIDS := ${shell cat pathways.txt | sed -e 's/\(.*\)/pmid\/\1.pmid/' }
-NEWWPRDFS := ${shell cat pathways.txt | sed -e 's/\(.*\)/wp\/Human\/\1.ngttl/' }
-NEWWPEVAL := ${shell cat pathways.txt | sed -e 's/\(.*\)/wp\/Human\/\1.ng.eval.txt/' }
-NEWGPMLRDFS := ${shell cat pathways.txt | sed -e 's/\(.*\)/wp\/gpml\/Human\/\1.ngttl/' }
-NEWGPMLEVAL := ${shell cat pathways.txt | sed -e 's/\(.*\)/wp\/gpml\/Human\/\1.ng.eval.txt/' }
 REPORTS := ${shell find wikipathways-database/pathways/ -name "WP*gpml" | sort | uniq | cut -d'/' -f4 | sed -e 's/\(WP[^.]*\).*/reports\/\1.md/' }
-NEWREPORTS := ${shell find wikipathways-database/pathways/ -name "WP*gpml" | sort | uniq | cut -d'/' -f4 | sed -e 's/\(WP[^.]*\).*/reports\/\1.ng.md/' }
 SBMLS := ${shell cat pathways.txt | sed -e 's/\(.*\)/sbml\/\1.sbml/' } ${shell cat pathways.txt | sed -e 's/\(.*\)/sbml\/\1.txt/' }
 SVGS := ${shell cat pathways.txt | sed -e 's/\(.*\)/sbml\/\1.svg/' }
 BS := ${shell cat pathways.txt | sed -e 's/\(.*\)/bioschemas\/\1.json/' }
@@ -22,10 +16,7 @@ WEBSITE := ${shell cat website.txt }
 all: pathways.txt rdf index3.md index2.md
 
 install:
-	@wget -O libs/GPML2RDF-3.0.0-SNAPSHOT.jar https://github.com/wikipathways/wikipathways-curation-template/releases/download/${FRAMEWORKVERSION}/GPML2RDF-3.0.0-SNAPSHOT.jar
 	@wget -O libs/wikipathways.curator-1-SNAPSHOT.jar https://github.com/wikipathways/wikipathways-curation-template/releases/download/${FRAMEWORKVERSION}/wikipathways.curator-1-SNAPSHOT.jar
-	@wget -O libs/slf4j-simple-1.7.32.jar https://search.maven.org/remotecontent?filepath=org/slf4j/slf4j-simple/1.7.32/slf4j-simple-1.7.32.jar
-	@wget -O libs/jena-arq-${JENAVERSION}.jar https://repo1.maven.org/maven2/org/apache/jena/jena-arq/${JENAVERSION}/jena-arq-${JENAVERSION}.jar
 
 updateGPMLS: ${GPMLS}
 
@@ -37,8 +28,6 @@ pathways.txt: ${GPMLS}
 	@rm -f pathways.txt
 	@find gpml -name "*gpml" | cut -d'/' -f2 | sort | grep "WP" | cut -d'.' -f1 > pathways.txt
 
-ngeval: ${NEWWPEVAL} ${NEWGPMLEVAL}
-rdfng: ${NEWWPRDFS} ${NEWGPMLRDFS}
 rdf: ${WPRDFS} ${GPMLRDFS}
 pmids: ${PMIDS}
 gpml: ${GPMLS}
@@ -56,49 +45,18 @@ pmid/%.pmid: gpml/%.gpml
 	@echo "Extracting PubMed identifiers from $@ ..."
 	@xpath -q -e '/Pathway/Biopax/bp:PublicationXref[./bp:DB="PubMed"]/bp:ID/text()' $< | sort -n | uniq > $@
 
-wp/Human/%.ttl: gpml/%.gpml src/java/main/org/wikipathways/curator/CreateRDF.class
+wp/Human/%.ttl: gpml/%.gpml
 	@echo "Creating $@ WPRDF from $< ..."
 	@mkdir -p wp/Human
-	@xpath -q -e "string(/Pathway/@Version)" $< | cut -d'_' -f2 | xargs java -cp src/java/main/.:libs/GPML2RDF-3.0.0-SNAPSHOT.jar:libs/derby-10.14.2.0.jar:libs/slf4j-simple-1.7.32.jar org.wikipathways.curator.CreateRDF $< $@
+	@xpath -q -e "string(/Pathway/@Version)" $< | cut -d'_' -f2 | xargs java -cp libs/gpml2rdf-4.0.5-SNAPSHOT.jar org.wikipathways.wp2rdf.CreateWPRDF -p bridgedb,communities -c wikipathways-database/communities $< $@
 
-wp/Human/%.ngttl: gpml/%.gpml
-	@echo "Creating $@ WPRDF NG from $< ..."
-	@mkdir -p wp/Human
-	@xpath -q -e "string(/Pathway/@Version)" $< | cut -d'_' -f2 | xargs java -cp libs/gpml2rdf-4.0.4-SNAPSHOT.jar org.wikipathways.wp2rdf.CreateWPRDF $< $@
-
-wp/gpml/Human/%.ttl: gpml/%.gpml src/java/main/org/wikipathways/curator/CreateGPMLRDF.class
+wp/gpml/Human/%.ttl: gpml/%.gpml
 	@mkdir -p wp/gpml/Human
-	@xpath -q -e "string(/Pathway/@Version)" $< | cut -d'_' -f2 | xargs java -cp src/java/main/.:libs/GPML2RDF-3.0.0-SNAPSHOT.jar:libs/derby-10.14.2.0.jar:libs/slf4j-simple-1.7.32.jar org.wikipathways.curator.CreateGPMLRDF $< $@
-
-wp/gpml/Human/%.ngttl: gpml/%.gpml src/java/main/org/wikipathways/curator/CreateGPMLRDF.class
-	@mkdir -p wp/gpml/Human
-	@xpath -q -e "string(/Pathway/@Version)" $< | cut -d'_' -f2 | xargs java -cp libs/gpml2rdf-4.0.4-SNAPSHOT.jar org.wikipathways.wp2rdf.CreateGPMLRDF $< $@
-
-wp/Human/%.ng.eval.txt: wp/Human/%.ngttl wp/Human/%.ttl
-	@roqet -q typeStats.rq -D wp/Human/`basename $@ | cut -d'.' -f1`.ngttl -r csv > $@.1.tsv || true
-	@roqet -q typeStats.rq -D wp/Human/`basename $@ | cut -d'.' -f1`.ttl -r csv > $@.2.tsv || true
-	@diff -u $@.2.tsv $@.1.tsv > $@ || true
-
-wp/gpml/Human/%.ng.eval.txt: wp/gpml/Human/%.ngttl wp/gpml/Human/%.ttl
-	@roqet -q typeStats.rq -D wp/gpml/Human/`basename $@ | cut -d'.' -f1`.ngttl -r csv > $@.1.tsv || true
-	@roqet -q typeStats.rq -D wp/gpml/Human/`basename $@ | cut -d'.' -f1`.ttl -r csv > $@.2.tsv || true
-	@diff -u $@.2.tsv $@.1.tsv > $@ || true
-
-src/java/main/org/wikipathways/curator/CreateRDF.class: src/java/main/org/wikipathways/curator/CreateRDF.java
-	@echo "Compiling $@ ..."
-	@javac -cp libs/GPML2RDF-3.0.0-SNAPSHOT.jar src/java/main/org/wikipathways/curator/CreateRDF.java
-
-src/java/main/org/wikipathways/curator/CreateGPMLRDF.class: src/java/main/org/wikipathways/curator/CreateGPMLRDF.java
-	@echo "Compiling $@ ..."
-	@javac -cp libs/GPML2RDF-3.0.0-SNAPSHOT.jar src/java/main/org/wikipathways/curator/CreateGPMLRDF.java
+	@xpath -q -e "string(/Pathway/@Version)" $< | cut -d'_' -f2 | xargs java -cp libs/gpml2rdf-4.0.5-SNAPSHOT.jar org.wikipathways.wp2rdf.CreateGPMLRDF $< $@
 
 src/java/main/org/wikipathways/curator/CheckRDF.class: src/java/main/org/wikipathways/curator/CheckRDF.java libs/wikipathways.curator-1-SNAPSHOT.jar
 	@echo "Compiling $@ ..."
 	@javac -cp libs/wikipathways.curator-1-SNAPSHOT.jar src/java/main/org/wikipathways/curator/CheckRDF.java
-
-src/java/main/org/wikipathways/curator/CheckNGRDF.class: src/java/main/org/wikipathways/curator/CheckNGRDF.java libs/wikipathways.curator-1-SNAPSHOT.jar
-	@echo "Compiling $@ ..."
-	@javac -cp libs/wikipathways.curator-1-SNAPSHOT.jar src/java/main/org/wikipathways/curator/CheckNGRDF.java
 
 check: ${REPORTS} index.md index2.md
 # ${NEWREPORTS} index.md
@@ -107,11 +65,6 @@ reports/%.md: wp/Human/%.ttl wp/gpml/Human/%.ttl src/java/main/org/wikipathways/
 	@echo "Checking curation status of $@ ..."
 	@mkdir -p reports
 	@java -cp libs/slf4j-simple-1.7.32.jar:libs/jena-arq-${JENAVERSION}.jar:src/java/main/:libs/wikipathways.curator-1-SNAPSHOT.jar org.wikipathways.curator.CheckRDF $< $@
-
-reports/%.ng.md: wp/Human/%.ngttl wp/gpml/Human/%.ngttl src/java/main/org/wikipathways/curator/CheckNGRDF.class tests.txt
-	@echo "Checking curation status of $@ ..."
-	@mkdir -p reports
-	@java -cp libs/slf4j-simple-1.7.32.jar:libs/jena-arq-${JENAVERSION}.jar:src/java/main/:libs/wikipathways.curator-1-SNAPSHOT.jar org.wikipathways.curator.CheckNGRDF $< $@
 
 index3.md: index.md
 	cp index.md index3.md
