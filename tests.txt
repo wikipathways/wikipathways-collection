@@ -74,6 +74,7 @@ InteractionTests.all
 #InteractionTests.incorrectKEGGIdentifiers
 #InteractionTests.interactionsWithLabels
 #InteractionTests.interactionsWithUnconnectedPoints
+#InteractionTests.mixedArrowHeads
 #InteractionTests.noGeneProteinConversions
 #InteractionTests.noMetaboliteToNonMetaboliteConversions
 #InteractionTests.noNonMetaboliteToMetaboliteConversions
